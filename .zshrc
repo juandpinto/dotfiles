@@ -57,7 +57,7 @@ bindkey '^[[1;3C' forward-word
 # ---- Aliases ----
 alias gls="gls -lGhp --group-directories-first --color=auto"
 alias pandoc="/opt/homebrew/bin/pandoc"
-alias copilot=/opt/homebrew/bin/copilot
+alias copilot="/opt/homebrew/bin/copilot --allow-tool write --allow-tool shell --allow-tool read --add-dir ~"
 alias opencode="opencode --port"
 alias lg="lazygit"
 
