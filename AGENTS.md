@@ -77,6 +77,12 @@ Configuration validation and Linux migration notes live in `platforms/omarchy/`.
 - `~/.copilot` and `~/.copilot/extensions` are Copilot's runtime directories and must stay real, so Stow links only our entries into them. `settings.json` is never tracked, because it stores trusted folders; its two per-machine settings (`experimental: true`, and `github-mcp-server` disabled so its instructions stay out of the prompt) are applied by hand and checked by the test. `.gitignore` admits only our entries under `/.copilot/`.
 - Running `copilot` on Linux goes through Omarchy's mise wrapper, which runs `mise use -g copilot` and so edits the linked `platforms/omarchy/home/.config/mise/config.toml`. Revert that if it was unintended, or call the binary under `~/.local/share/mise/installs/copilot/` directly.
 
+## Claude Code mirror of the pi setup
+
+- `.claude/` (Mac root Stow only) gives Claude Code the same global instructions and skills as pi, by link rather than copy: `.claude/CLAUDE.md` is a relative symlink to `.config/pi/agent/AGENTS.md`, and each `.claude/skills/<name>` is a relative symlink to `.config/pi/agent/skills/<name>`. Edit the pi originals; never fork Claude-specific copies.
+- `~/.claude` is Claude Code's runtime directory and must stay real. `~/.claude/skills` is also real and shared with other tools (the TWG skills, `terminal-browser`), so skills are linked one by one, not as a folded directory. **A new pi skill needs a matching link** in `.claude/skills/` and an allowlist line in `.gitignore`, then `stow -t ~ .`. `.gitignore` admits only our entries under `/.claude/`.
+- `AGENTS.md` mentions pi-only details (the `PI_PERMANENT_DELETE` guard); they're harmless to Claude Code, so they stay in the shared file.
+
 ## Git submodules
 
 - Two real submodules: `.config/zsh/plugins/fzf-git.sh` and

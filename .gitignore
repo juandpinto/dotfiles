@@ -24,6 +24,23 @@ __pycache__/
 !/.copilot/extensions/
 /.copilot/extensions/*
 !/.copilot/extensions/pi-prompt/
+# Claude Code's runtime directory is ~/.claude (sessions, history, plugins,
+# settings.json, and skills installed by other tools). Only the CLAUDE.md link
+# and the per-skill links to the pi skills are ours. Skills are linked one by
+# one because ~/.claude/skills is a real directory shared with other tools.
+/.claude/*
+!/.claude/CLAUDE.md
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/documentation
+!/.claude/skills/grill-me
+!/.claude/skills/mh-wiki
+!/.claude/skills/officecli
+!/.claude/skills/officecli-docx
+!/.claude/skills/officecli-pptx
+!/.claude/skills/officecli-xlsx
+!/.claude/skills/personal-wiki
+!/.claude/skills/python
 # Mail account configs carry email addresses/logins; they live in the private
 # companion repo (~/.dotfiles-private), never here. See platforms/omarchy/mail.md.
 platforms/omarchy/home/.config/aerc/accounts.conf
